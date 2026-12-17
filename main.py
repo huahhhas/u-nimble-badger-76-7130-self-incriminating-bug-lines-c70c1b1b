@@ -17,6 +17,7 @@ def main() -> None:
     # Explicit gate validation: 1-200 characters, not only white space.
     assert 1 <= len(text) <= 200, f"entry length {len(text)} outside 1..200"
     assert text.strip(), "entry must not be only white space"
+    assert "\n" not in text and "\r" not in text, "entry must be one subject line"
     text.encode("utf-8")  # must be valid UTF-8 text
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
